@@ -1,8 +1,7 @@
-package com.example.my_project; // Apne actual package name se match karein
+package com.example.my_project;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -15,17 +14,21 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // link the UI elements
+        // to link UI elements
         TextView textViewCounter = findViewById(R.id.textViewCounter);
         Button buttonIncrement = findViewById(R.id.buttonIncrement);
+        Button buttonReset = findViewById(R.id.buttonReset);
 
-        // Button click logic
-        buttonIncrement.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                count++;
-                textViewCounter.setText(String.valueOf(count));
-            }
+        // Increment logic
+        buttonIncrement.setOnClickListener(v -> {
+            count++;
+            textViewCounter.setText(String.valueOf(count));
+        });
+
+        // Reset logic
+        buttonReset.setOnClickListener(v -> {
+            count = 0;
+            textViewCounter.setText(String.valueOf(count));
         });
     }
 }
